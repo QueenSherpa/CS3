@@ -98,7 +98,7 @@ class MinHeap:
         """Turn an arbitrary array into a heap in place  O(n)"""
         self.heap = list(array)
         self._size = len(self.heap)
-        for i in reange(self._size // 2 - 1, -1, -1):
+        for i in range(self._size // 2 - 1, -1, -1):
             self.heapify_down(i)
 
         
