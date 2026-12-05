@@ -59,27 +59,27 @@ class Graph:
     def bfs(self, start):
         visited = set()
         queue = deque()
-        result = []
+        bfs_result = []
 
         visited.add(start)
         queue.append(start)
         
         while queue:
             current = queue.popleft()
-            result.append(current)
+            bfs_result.append(current)
 
             for neighbor, weight in self.adj_list[current]:
                 if neighbor not in visited:
                     visited.add(neighbor)
                     queue.append(neighbor)
 
-        return result 
+        return bfs_result 
 
                 
     def dfs(self,start):
         visited = set()
         stack = []
-        result = []
+        dfs_result = []
 
         stack.append(start) 
 
@@ -88,13 +88,13 @@ class Graph:
             if current in visited:
                 continue 
             visited.add(current)
-            result.append(current) 
+            dfs_result.append(current) 
 
             #push neighbors in reverse so the lowers-weight neighbor is popped first
             for neighbor, weight in reversed(self.adj_list[current]):
                 if neighbor not in visited:
                     stack.append(neighbor)
-        return result
+        return dfs_result
 
 
 def choose_vertex(graph):
@@ -158,8 +158,31 @@ def main():
     # graph.display()
     print("Adjacency list:")
     graph.display()
-    print("BFS from Bajoran: ", graph.bfs("Bajoran"))
-    print("DFS from Bajoran: ", graph.dfs("Bajoran")) 
+
+    while True:
+        print ("Menu:\n" 
+                "1. Depth first Search \n" 
+                "2. Breadth First Search \n" 
+                "3. Quit \n")
+        option  = input("Choose an option: ")
+        if option == "1":
+            start = choose_vertex(graph)
+            print("Depth Frist search from" + start + ": " + graph.dfs(start))
+        elif option == "2":
+            start = choose_vertex(graph)
+            print("Breadth First search from "+ start + ": "+ graph.bfs(start))
+        elif option == "3":
+            print("Quitting program")
+            exit
+        else:
+            print("That is not one of the valid inputs, come now dont be 'smart'.Well...maybe you arent.")
+            exit
+
+            
+
+
+    # print("BFS from Bajoran: ", graph.bfs("Bajoran"))
+    # print("DFS from Bajoran: ", graph.dfs("Bajoran")) 
 
 if __name__ =="__main__":
     main() 
