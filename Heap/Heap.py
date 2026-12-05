@@ -28,5 +28,7 @@ class MinHeap:
     def _left(index):
         return 2 * index + 1
     @staticmethod 
-    def _right(index)
+    def _right(index):
+        return 2 * index + 2
+    
     
