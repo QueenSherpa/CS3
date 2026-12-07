@@ -3,10 +3,10 @@
 import math
 
 class MinHeap: 
-    def _init_(self):
+    def __init__(self):
         """Create an empty heap."""
         self.heap = []      #an internal array for the heap elements
-        self.size = 0       #the number of elements live in the heap
+        self._size = 0       #the number of elements live in the heap
 
     #Basic queries:
 
@@ -16,7 +16,7 @@ class MinHeap:
     def is_empty(self) -> bool:
         """True if the heap has no elements."""
         return self._size == 0 
-    def _str_(self) -> str:
+    def __str__(self) -> str:
         """Return the heap's internal array as a string."""
         return "heap: [" + ", ".join(str(x) for x in self.heap) + "]"
 #indexes
@@ -35,7 +35,7 @@ class MinHeap:
         self.heap[i], self.heap[j] = self.heap[j], self.heap[i]
 
     def _check_index(self, index):
-        if index < 0 or index <= self._size:
+        if index < 0 or index >= self._size:
             raise IndexError(f"Index {index} is out of range for the with sized {self._size}")
 #insert
 
@@ -71,7 +71,7 @@ class MinHeap:
         self.heap[0] = self.heap[-1]    #move the last element to the root position
         self.heap.pop()                 #remove the last element
         self._size -= 1
-        if not self.is_mepty():
+        if not self.is_empty():
             self.heapify_down(0)        #restore the heap to its full glory
         return minimum 
 
@@ -105,8 +105,17 @@ class MinHeap:
     def decrease_key(self,index,new_key):
         """Lower the element at index  O(logn)"""
         self._check_index(index)
-        self.decrease_key(index, -math.inf)     #move to the root
-        self.extract_min()                      #remove
+        if new_key > self.heap[index]:
+            raise ValueError(f"New Key {new_key} is largerthan current key {self.heap[index]}")
+        self.heap[index] = new_key
+        self.heapify_up(index)
+
+    #seperated this from the function it was perviously in ^
+    def delete(self, index):
+        """Remove the element at index  O(logn)"""
+        self._check_index(index)
+        self.decrease_key(index, -math.inf)
+        self.extract_min()
 
 #heap sort
     
@@ -214,6 +223,6 @@ def main():
         print(f"decrease_key to a larger value raised ValueError: {e}")
 
 
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
 
