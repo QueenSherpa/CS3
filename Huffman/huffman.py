@@ -37,7 +37,7 @@ def build_tree(freq):
     while len(pq) > 1:                                   #keep merging until only one node is left
         f1, _, left = heapq.heappop(pq)                  #remove the node with the smallest weight
         f2, _, right = heapq.heappop(pq)                 #remove the next smallest node
-        parent = Node(Node, f1 + f2, left, right)        #new inner node: weighted is the sum, children are the two previously removed
+        parent = Node(None, f1 + f2, left, right)        #new inner node: weighted is the sum, children are the two previously removed
         heapq.heappush(pq, (parent.freq, next(counter), parent)) #put the merged node back into the queue
     
     return pq[0][2]                                      #the last item left is the root;  [2] picks the Node out of the tuple
@@ -128,5 +128,5 @@ def main():
 
 
 
-if __name__ == "_   _main__":
+if __name__ == "__main__":
     main()
